@@ -1,40 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+# Multi-Tenant SaaS Notes Application
 
-## Getting Started
+A secure, multi-tenant notes application built with Next.js, PostgreSQL, and deployed on Vercel.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- Multi-tenancy with strict data isolation
+- JWT-based authentication
+- Role-based access control (Admin/Member)
+- Subscription plans (Free/Pro) with feature gating
+- Complete CRUD operations for notes
+- Responsive frontend built with Next.js
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Multi-Tenancy Approach
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+This application uses a **shared schema with tenant_id column** approach:
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+- All tenants share the same database and tables
+- Each row in tenant-specific tables includes a `tenantId` column
+- All database queries include a `tenantId` filter to ensure data isolation
+- This approach provides a good balance between isolation and operational efficiency
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
+## Test Accounts
 
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The following test accounts are available (all with password: `password`):
 
-## Learn More
+- Admin: admin@acme.test (Acme tenant)
+- Member: user@acme.test (Acme tenant) 
+- Admin: admin@globex.test (Globex tenant)
+- Member: user@globex.test (Globex tenant)
 
-To learn more about Next.js, take a look at the following resources:
+## API Endpoints
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
+- `GET /health` - Health check endpoint
+- `GET/POST /api/notes` - List and create notes
+- `GET/PUT/DELETE /api/notes/:id` - Read, update, and delete notes
+- `POST /api/tenants/:slug/upgrade` - Upgrade tenant to Pro plan (Admin only)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Local Development
 
-## Deploy on Vercel
+1. Clone the repository
+2. Install dependencies: `npm install`
+3. Set up environment variables in `.env.local`
+4. Initialize database: `npm run db:push`
+5. Seed test data: `npm run db:seed`
+6. Run development server: `npm run dev`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deployment
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+1. Push code to GitHub repository
+2. Connect repository to Vercel
+3. Configure environment variables in Vercel dashboard
+4. Deploy application
+
+## Technology Stack
+
+- Frontend: Next.js with React
+- Backend: Next.js API Routes
+- Database: PostgreSQL with Prisma ORM
+- Authentication: NextAuth.js with JWT
+- Deployment: Vercel
